@@ -1,3 +1,17 @@
+알아둘 상식
+sh
+/etc/init.d
+service구동법
+chkconfig 문법
+
+처리절차
+1. init.d 에 등록 shell script 등록
+2. chkconfig 등록 --add order_send
+3. chkconfig 권한 변경
+4. 구동 확인
+
+1. init.d 에 등록 shell script 등록
+
 /etc/init.d 에 order_send로 아래와 같이 작성한다.
 기존에는 별도로 프로그램이 종료 될 때마다 실행 해주었지만 번거로운 관계로 chkconfig를 사용하려 했으나 잘 안되었고 우여 곡절 끝에 등록 하였다.
 345에 등록 .
@@ -87,7 +101,21 @@ exit $?
 return $RETVAL
 ```
 
-구동 확인
+2. chkconfig 등록
+```
+chkconfig --add order_send
+```
+
+3. chkconfig 권한 변경
+```
+cd /etc/init.d/
+chomd 755 order_send
+chwon ?
+ 
+chkconfig --level 345 order_send on
+```
+4. 구동 확인
+```
 service order_send start
 
 service order_send restart
@@ -107,3 +135,4 @@ order_send      0:off   1:off   2:off   3:off   4:off   5:off   6:off
 
 # chkconfig --list|grep order_send
 order_send      0:off   1:off   2:off   3:on    4:on    5:on    6:off
+```
