@@ -1,5 +1,7 @@
 /etc/init.d 에 order_send로 아래와 같이 작성한다.
-기존에는 별도로 프로그램이 종료 될 때마다 실행 해주었지만 번거로운 관계로 chkconfig를 사용하려 했으나 
+기존에는 별도로 프로그램이 종료 될 때마다 실행 해주었지만 번거로운 관계로 chkconfig를 사용하려 했으나 잘 안되었고 우여 곡절 끝에 등록 하였다.
+345에 등록 .
+
 ```
 #!/bin/sh
 
@@ -96,3 +98,12 @@ service order_send status
 order_send processid : 13357 is running
 
 chkconfig --add order_send
+
+# chkconfig --list|grep order_send
+order_send      0:off   1:off   2:off   3:off   4:off   5:off   6:off
+345에 구동 등록 
+
+# chkconfig --level 345 order_send on
+
+# chkconfig --list|grep order_send
+order_send      0:off   1:off   2:off   3:on    4:on    5:on    6:off
